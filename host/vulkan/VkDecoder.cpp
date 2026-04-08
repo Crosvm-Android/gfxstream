@@ -3904,7 +3904,8 @@ size_t VkDecoder::Impl::decode(void* buf, size_t len, IOStream* ioStream,
                         (unsigned long long)pSubresource, (unsigned long long)pLayout);
                 }
                 if (CC_LIKELY(vk)) {
-                    vk->vkGetImageSubresourceLayout(unboxed_device, image, pSubresource, pLayout);
+                    m_state->on_vkGetImageSubresourceLayout(&m_pool, snapshotApiCallHandle,
+                                                            device, image, pSubresource, pLayout);
                 }
                 vkStream->unsetHandleMapping();
                 if (pLayout) {
